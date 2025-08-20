@@ -1,42 +1,91 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="0.7068902">
-    <testsuite name="tests/_sanity.test.js" timestamp="2025-08-20T16:20:27.285Z" hostname="DESKTOP-D3H1AI3" tests="12" failures="0" errors="0" skipped="0" time="0.7068902">
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Server should start and respond to health check" time="0.003347">
+<testsuites name="vitest tests" tests="8" failures="7" errors="0" time="1.3908543">
+    <testsuite name="tests/challenge0.test.js" timestamp="2025-08-20T17:37:02.061Z" hostname="DESKTOP-D3H1AI3" tests="8" failures="7" errors="0" skipped="0" time="1.3908543">
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge a - Homepage title should be &apos;InventoryMaster&apos;" time="0.1657854">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database connection should work" time="0.0059813">
-        </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database file must exist with migrations and seeds applied" time="0.0010471">
-            <system-out>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge b - Signup and login links should be properly configured" time="0.0532018">
+            <failure message="expected null to be &apos;login.html&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected null to be &apos;login.html&apos; // Object.is equality
 
+- Expected: 
+&quot;login.html&quot;
 
-======= IMPORTANT NOTICE =======
-These tests now use the actual SQLite database (main.sqlite3).
-Tests will FAIL if you haven&apos;t run:
-  npm run migrate
-  npm run seed
-================================
++ Received: 
+null
 
+ ❯ tests/challenge0.test.js:48:46
+            </failure>
+        </testcase>
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge c - Product model should enforce SKU uniqueness validation" time="0.320702">
+            <failure message="expected 500 to be 201 // Object.is equality" type="AssertionError">
+AssertionError: expected 500 to be 201 // Object.is equality
 
+- Expected
++ Received
 
-            </system-out>
+- 201
++ 500
+
+ ❯ tests/challenge0.test.js:85:23
+            </failure>
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Authentication endpoints should exist" time="0.0803418">
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge d - Stock update operation should maintain data integrity" time="0.1119348">
+            <failure message="Cannot read properties of undefined (reading &apos;id&apos;)" type="TypeError">
+TypeError: Cannot read properties of undefined (reading &apos;id&apos;)
+ ❯ tests/challenge0.test.js:160:41
+            </failure>
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Product endpoints should exist" time="0.0055878">
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge e - Reorder level detection should work correctly" time="0.3170699">
+            <failure message="expected [] to have a length of 2 but got +0" type="AssertionError">
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/challenge0.test.js:317:32
+            </failure>
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database tables should exist" time="0.0045687">
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge f - User can create and manage products with comprehensive validation" time="0.1969498">
+            <failure message="expected 500 to be 201 // Object.is equality" type="AssertionError">
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ tests/challenge0.test.js:392:28
+            </failure>
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; User registration should work with valid data" time="0.1335078">
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge g - Password complexity validation for user signup" time="0.1076384">
+            <failure message="expected 201 to be 400 // Object.is equality" type="AssertionError">
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ tests/challenge0.test.js:501:27
+            </failure>
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; User login should work with valid credentials" time="0.218033">
-        </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Protected routes should require authentication" time="0.0042399">
-        </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Seed data should be populated" time="0.0101037">
-        </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Can authenticate with seed user credentials" time="0.1068593">
-        </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Can retrieve products when authenticated" time="0.1187034">
+        <testcase classname="tests/challenge0.test.js" name="InventoryMaster Challenge Tests &gt; Challenge h - Smart Security Question System" time="0.1113063">
+            <failure message="expected 404 to be 200 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/challenge0.test.js:627:28
+            </failure>
         </testcase>
     </testsuite>
 </testsuites>

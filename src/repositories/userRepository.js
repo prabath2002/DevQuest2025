@@ -60,9 +60,48 @@ const getUserById = async (id) => {
   }
 };
 
+const getUserByEmailCaseInsensitive = async (email) => {
+  try {
+    const result = await knex_db.raw(
+      "SELECT * FROM user WHERE LOWER(email) = LOWER(?) LIMIT 1",
+      [email]
+    );
+    if (result.length > 0) {
+      return new User(
+        result[0].id,
+        result[0].email,
+        result[0].first_name,
+        result[0].last_name,
+        result[0].password,
+        result[0].is_admin
+      );
+    }
+    return null;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+};
+
+
+const isEmailTaken = async (email) => {
+  try {
+    const result = await knex_db.raw(
+      "SELECT 1 FROM user WHERE LOWER(email) = LOWER(?) LIMIT 1",
+      [email]
+    );
+    return result.length > 0;
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+};
+
 export default {
   createUser,
   getUserByEmail,
   getUserById,
   // Add the new functions here
+  getUserByEmailCaseInsensitive,
+  isEmailTaken,
 };
