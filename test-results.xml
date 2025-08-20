@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="0.7255221">
-    <testsuite name="tests/_sanity.test.js" timestamp="2025-08-20T16:03:01.644Z" hostname="DESKTOP-D3H1AI3" tests="12" failures="0" errors="0" skipped="0" time="0.7255221">
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Server should start and respond to health check" time="0.0018795">
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="0.7068902">
+    <testsuite name="tests/_sanity.test.js" timestamp="2025-08-20T16:20:27.285Z" hostname="DESKTOP-D3H1AI3" tests="12" failures="0" errors="0" skipped="0" time="0.7068902">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Server should start and respond to health check" time="0.003347">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database connection should work" time="0.0071449">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database connection should work" time="0.0059813">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database file must exist with migrations and seeds applied" time="0.0011242">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database file must exist with migrations and seeds applied" time="0.0010471">
             <system-out>
 
 
@@ -20,23 +20,23 @@ Tests will FAIL if you haven&apos;t run:
 
             </system-out>
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Authentication endpoints should exist" time="0.0745209">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Authentication endpoints should exist" time="0.0803418">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Product endpoints should exist" time="0.0049073">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Product endpoints should exist" time="0.0055878">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database tables should exist" time="0.0031419">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Database tables should exist" time="0.0045687">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; User registration should work with valid data" time="0.1850936">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; User registration should work with valid data" time="0.1335078">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; User login should work with valid credentials" time="0.2267164">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; User login should work with valid credentials" time="0.218033">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Protected routes should require authentication" time="0.0039715">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Protected routes should require authentication" time="0.0042399">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Seed data should be populated" time="0.0072925">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Seed data should be populated" time="0.0101037">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Can authenticate with seed user credentials" time="0.0867256">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Can authenticate with seed user credentials" time="0.1068593">
         </testcase>
-        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Can retrieve products when authenticated" time="0.117201">
+        <testcase classname="tests/_sanity.test.js" name="Environment Sanity Tests &gt; Can retrieve products when authenticated" time="0.1187034">
         </testcase>
     </testsuite>
 </testsuites>
