@@ -11,6 +11,12 @@ const createProduct = async (req, res) => {
     // TODO: Implement SKU uniqueness check
     // Challenge: Check if SKU already exists before creating
     // Hint: Use productRepository.getProductBySku()
+    const existingSku = await productRepository.getProductBySku(sku);
+    if (existingSku) {
+      return res
+        .status(HttpStatus.CONFLICT)
+        .json({ message: "Duplicate SKU: a product with this SKU already exists." });
+    }
     
     const product = new Product(uuidv4(), name, description, sku, price, stockQuantity, reorderLevel, category, true, supplierId, userId);
 
@@ -22,7 +28,7 @@ const createProduct = async (req, res) => {
     }
 
     // TODO: Create the product using repository
-    const createdProduct = null; // TODO: Implement product creation
+    const createdProduct = await productRepository.createProduct(product); // TODO: Implement product creation
     if (!createdProduct) {
       return res
         .status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -120,7 +126,14 @@ const updateProduct = async (req, res) => {
     // TODO: Implement SKU uniqueness check for updates
     // Challenge: If updating SKU, check it doesn't conflict with existing products
     // Hint: Only check if the new SKU is different from current SKU
-
+    if (updates.sku && updates.sku.toLowerCase() !== (existingProduct.sku || "").toLowerCase()) {
+      const skuOwner = await productRepository.getProductBySku(updates.sku);
+      if (skuOwner && skuOwner.id !== id) {
+        return res
+          .status(HttpStatus.CONFLICT)
+          .json({ message: "Duplicate SKU: a product with this SKU already exists." });
+      }
+    }
     // Create product instance for validation
     const product = new Product(
       id, 
@@ -144,7 +157,7 @@ const updateProduct = async (req, res) => {
     }
 
     // TODO: Update the product using repository
-    const updatedProduct = null; // TODO: Implement product update
+    const updatedProduct = await productRepository.updateProduct(id, updates); // TODO: Implement product update
     if (!updatedProduct) {
       return res
         .status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -197,6 +210,7 @@ const deleteProduct = async (req, res) => {
   }
 };
 
+
 // Business logic endpoint: Get products that need reordering
 const getProductsNeedingReorder = async (req, res) => {
   try {
@@ -205,7 +219,7 @@ const getProductsNeedingReorder = async (req, res) => {
     // Note: The repository function must respect user context
     // Only return products that belong to the authenticated user
     const userId = req.user.id;
-    const products = []; // TODO: Get products from repository that need reordering
+    const products = await productRepository.getProductsNeedingReorder(userId); // TODO: Get products from repository that need reordering
 
     return res
       .status(HttpStatus.OK)
@@ -230,6 +244,18 @@ const updateStock = async (req, res) => {
     // TODO: Implement input validation
     // Challenge: Validate quantity is positive number
     // Challenge: Validate operation is either 'add' or 'subtract'
+    const parsedQty = Number(quantity);
+    const isInteger = Number.isInteger(parsedQty);
+    if (!isInteger || parsedQty <= 0) {
+      return res
+        .status(HttpStatus.BAD_REQUEST)
+        .json({ message: "Quantity must be a positive integer" });
+    }
+    if (operation !== 'add' && operation !== 'subtract') {
+      return res
+        .status(HttpStatus.BAD_REQUEST)
+        .json({ message: "Operation must be 'add' or 'subtract' only" });
+    }
 
     const existingProduct = await productRepository.getProductById(id);
     if (!existingProduct) {
@@ -248,9 +274,20 @@ const updateStock = async (req, res) => {
     // Challenge: Calculate new stock quantity based on operation
     // Challenge: Prevent negative stock (return error if subtract would cause negative stock)
     let newStockQuantity = existingProduct.stockQuantity; // TODO: Implement calculation
+    if (operation === 'add') {
+      newStockQuantity = existingProduct.stockQuantity + parsedQty;
+    } else {
+      // subtract
+      if (existingProduct.stockQuantity - parsedQty < 0) {
+        return res
+          .status(HttpStatus.BAD_REQUEST)
+          .json({ message: "Insufficient stock: operation would result in negative stock" });
+      }
+      newStockQuantity = existingProduct.stockQuantity - parsedQty;
+    }
 
     // TODO: Update the product stock using repository
-    const updatedProduct = null; // TODO: Implement stock update
+    const updatedProduct = await productRepository.updateProduct(id, { stockQuantity: newStockQuantity }); // TODO: Implement stock update
     if (!updatedProduct) {
       return res
         .status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -279,4 +316,4 @@ export default {
   deleteProduct,
   getProductsNeedingReorder,
   updateStock,
-}; 
+};
